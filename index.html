@@ -194,13 +194,20 @@ footer{text-align:center;padding:30px 6vw 50px;font-size:13px;color:var(--muted)
 @keyframes cp{40%{transform:scale(.88)}}
 @media(max-width:800px){.ck{grid-template-columns:minmax(0,1fr)}}
 .btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.ec{position:relative;background:var(--card);border:2px solid var(--line);padding:22px 24px;border-radius:3px;transition:transform .25s}
+.ec::after{content:"";position:absolute;inset:12px -12px -12px 12px;background:var(--block);z-index:-1;transition:inset .25s}
+.ec:hover{transform:translate(-3px,-3px)}.ec:hover::after{inset:15px -15px -15px 15px}
+.ec .yr{font-size:13px;color:var(--green);font-weight:700;border-bottom:2px solid var(--green);display:inline-block}
+.ec h3{font-size:22px;margin:8px 0 2px}.ec p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:700px){.edu{grid-template-columns:minmax(0,1fr)}}
 .rv{opacity:0;transform:translateY(20px);transition:.7s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <canvas id="bub" aria-hidden="true"></canvas>
-<nav><b>Nice to meet you, I’m Ke-Ren.Chen :'D</b><a href="#work">經歷</a><a href="#wins">成就</a><a href="#folio">作品集</a><a href="#lab">實驗室</a><a href="#story">故事</a><a href="#shop">小店</a></nav>
+<nav><b>Nice to meet you, I’m Ke-Ren.Chen :'D</b><a href="#work">經歷</a><a href="#edu">學歷</a><a href="#wins">成就</a><a href="#folio">作品集</a><a href="#lab">實驗室</a><a href="#story">故事</a><a href="#shop">小店</a></nav>
 <main>
 <section class="hero">
   <div>
@@ -219,6 +226,14 @@ footer{text-align:center;padding:30px 6vw 50px;font-size:13px;color:var(--muted)
 <section id="work" class="rv">
   <h2>工作經歷<small>左右滑動，點卡片看細節</small></h2>
   <div class="rail" id="rail"></div>
+</section>
+
+<section id="edu" class="rv" style="padding-top:24px;padding-bottom:40px">
+  <h2>學歷<small>從語言與資料處理，走到規劃與分析</small></h2>
+  <div class="edu">
+    <article class="ec"><span class="yr">2011/9 – 2015/6</span><h3>龍華科技大學</h3><p>應用外語系｜大學畢業</p></article>
+    <article class="ec"><span class="yr">2008/9 – 2011/6</span><h3>振聲高中</h3><p>資料處理科｜高職畢業</p></article>
+  </div>
 </section>
 
 <section id="wins" class="rv">
